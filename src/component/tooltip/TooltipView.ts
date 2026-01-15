@@ -579,7 +579,7 @@ class TooltipView extends ComponentView {
                     const dataIndex = idxItem.dataIndexInside;
                     const cbParams = series.getDataParams(dataIndex) as TooltipCallbackDataParams;
                     // Can't find data.
-                    if (cbParams.dataIndex < 0) {
+                    if (!cbParams || cbParams.dataIndex < 0) {
                         return;
                     }
 
